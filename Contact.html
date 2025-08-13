@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form with Validation</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f7fb;
+        padding: 30px;
+      }
+      .container {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1rem;
+      }
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #2575fc;
+        box-shadow: 0 0 5px rgba(37, 117, 252, 0.4);
+      }
+      .error {
+        color: red;
+        font-size: 0.9rem;
+        margin-top: 4px;
+      }
+      .success {
+        color: green;
+        font-size: 1rem;
+        margin-top: 15px;
+        text-align: center;
+      }
+      button {
+        margin-top: 20px;
+        width: 100%;
+        background: #2575fc;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #1b5fcd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name" />
+        <div class="error" id="nameError"></div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your email" />
+        <div class="error" id="emailError"></div>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Your message"></textarea>
+        <div class="error" id="messageError"></div>
+
+        <button type="submit">Send Message</button>
+      </form>
+      <p class="success" id="successMsg"></p>
+    </div>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault(); // prevent form from submitting
+
+          // Clear previous errors
+          document.getElementById("nameError").textContent = "";
+          document.getElementById("emailError").textContent = "";
+          document.getElementById("messageError").textContent = "";
+          document.getElementById("successMsg").textContent = "";
+
+          let name = document.getElementById("name").value.trim();
+          let email = document.getElementById("email").value.trim();
+          let message = document.getElementById("message").value.trim();
+          let valid = true;
+
+          // Name validation
+          if (name === "") {
+            document.getElementById("nameError").textContent =
+              "Name is required.";
+            valid = false;
+          }
+
+          // Email validation using regex
+          let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (email === "") {
+            document.getElementById("emailError").textContent =
+              "Email is required.";
+            valid = false;
+          } else if (!emailPattern.test(email)) {
+            document.getElementById("emailError").textContent =
+              "Enter a valid email.";
+            valid = false;
+          }
+
+          // Message validation
+          if (message === "") {
+            document.getElementById("messageError").textContent =
+              "Message cannot be empty.";
+            valid = false;
+          }
+
+          // Success message
+          if (valid) {
+            document.getElementById("successMsg").textContent =
+              "✅ Your message has been sent successfully!";
+            document.getElementById("contactForm").reset();
+          }
+        });
+    </script>
+  </body>
+</html>
